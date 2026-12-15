@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="TbCntUpDwn_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="TbCntUpDwn" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="801.001 ns"></ZoomEndTime>
+      <Cursor1Time time="19.787 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="307"></NameColumnWidth>
+      <ValueColumnWidth column_width="136"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="8" />
+   <wvobject fp_name="/TbCntUpDwn/TM" type="other">
+      <obj_property name="ElementShortName">TM</obj_property>
+      <obj_property name="ObjectShortName">TM</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/TT" type="other">
+      <obj_property name="ElementShortName">TT</obj_property>
+      <obj_property name="ObjectShortName">TT</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/Clk" type="logic">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/RstB" type="logic">
+      <obj_property name="ElementShortName">RstB</obj_property>
+      <obj_property name="ObjectShortName">RstB</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/CntUpEn" type="logic">
+      <obj_property name="ElementShortName">CntUpEn</obj_property>
+      <obj_property name="ObjectShortName">CntUpEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/CntDwnEn" type="logic">
+      <obj_property name="ElementShortName">CntDwnEn</obj_property>
+      <obj_property name="ObjectShortName">CntDwnEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/CntOut" type="array">
+      <obj_property name="ElementShortName">CntOut[7:0]</obj_property>
+      <obj_property name="ObjectShortName">CntOut[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbCntUpDwn/tClk" type="other">
+      <obj_property name="ElementShortName">tClk</obj_property>
+      <obj_property name="ObjectShortName">tClk</obj_property>
+   </wvobject>
+</wave_config>

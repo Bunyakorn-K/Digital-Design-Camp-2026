@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="TbTxSerial_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="TbTxSerial" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="19.500001 us"></ZoomEndTime>
+      <Cursor1Time time="10.600000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="307"></NameColumnWidth>
+      <ValueColumnWidth column_width="131"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="16" />
+   <wvobject fp_name="/TbTxSerial/TM" type="other">
+      <obj_property name="ElementShortName">TM</obj_property>
+      <obj_property name="ObjectShortName">TM</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/Clk" type="logic">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/RstB" type="logic">
+      <obj_property name="ElementShortName">RstB</obj_property>
+      <obj_property name="ObjectShortName">RstB</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/TxFfEmpty" type="logic">
+      <obj_property name="ElementShortName">TxFfEmpty</obj_property>
+      <obj_property name="ObjectShortName">TxFfEmpty</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rState" type="other">
+      <obj_property name="ElementShortName">rState</obj_property>
+      <obj_property name="ObjectShortName">rState</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rTxFfRdEn" type="array">
+      <obj_property name="ElementShortName">rTxFfRdEn[1:0]</obj_property>
+      <obj_property name="ObjectShortName">rTxFfRdEn[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/TxFfRdData" type="array">
+      <obj_property name="ElementShortName">TxFfRdData[7:0]</obj_property>
+      <obj_property name="ObjectShortName">TxFfRdData[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rSerData" type="array">
+      <obj_property name="ElementShortName">rSerData[9:0]</obj_property>
+      <obj_property name="ObjectShortName">rSerData[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rBaudCnt" type="array">
+      <obj_property name="ElementShortName">rBaudCnt[9:0]</obj_property>
+      <obj_property name="ObjectShortName">rBaudCnt[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rBaudEnd" type="logic">
+      <obj_property name="ElementShortName">rBaudEnd</obj_property>
+      <obj_property name="ObjectShortName">rBaudEnd</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/TxFfRdEn" type="logic">
+      <obj_property name="ElementShortName">TxFfRdEn</obj_property>
+      <obj_property name="ObjectShortName">TxFfRdEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rTxFfRdEn" type="array">
+      <obj_property name="ElementShortName">rTxFfRdEn[1:0]</obj_property>
+      <obj_property name="ObjectShortName">rTxFfRdEn[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/SerDataOut" type="logic">
+      <obj_property name="ElementShortName">SerDataOut</obj_property>
+      <obj_property name="ObjectShortName">SerDataOut</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rBaudCnt" type="array">
+      <obj_property name="ElementShortName">rBaudCnt[9:0]</obj_property>
+      <obj_property name="ObjectShortName">rBaudCnt[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/u_TxSerial/rDataCnt" type="array">
+      <obj_property name="ElementShortName">rDataCnt[3:0]</obj_property>
+      <obj_property name="ObjectShortName">rDataCnt[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TbTxSerial/tClk" type="other">
+      <obj_property name="ElementShortName">tClk</obj_property>
+      <obj_property name="ObjectShortName">tClk</obj_property>
+   </wvobject>
+</wave_config>

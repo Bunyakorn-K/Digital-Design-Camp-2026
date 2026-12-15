@@ -143,10 +143,20 @@ Begin
 		
 		-------------------------------
 		-- Check increment feature
+
+		-- Enable 1 clock
+		CntUpEn <= '1';
+		wait until rising_edge(Clk);
+		CntUpEn <= '0';
+		wait until rising_edge(Clk);
 		
-		
-		
-		
+		-- Enable 1 clock for 4 times
+		For i in 0 to 3 loop
+			CntUpEn <= '1';
+			wait until rising_edge(Clk);
+			CntUpEn <= '0';
+			wait until rising_edge(Clk);
+		End loop;
 		wait for 10*tClk;
 
 		-------------------------------
@@ -154,8 +164,19 @@ Begin
 		TT <= 1; wait for 1 ns;
 		Report "TM=" & integer'image(TM) & " TT=" & integer'image(TT); 
 		
-
-
+		-- Enable 1 clock
+		CntDwnEn <= '1';
+		wait until rising_edge(Clk);
+		CntDwnEn <= '0';
+		wait until rising_edge(Clk);
+		
+		-- Enable 1 clock for 4 times
+		For i in 0 to 3 loop
+			CntDwnEn <= '1';
+			wait until rising_edge(Clk);
+			CntDwnEn <= '0';
+			wait until rising_edge(Clk);
+		End loop;
 		wait for 10*tClk;
 
 		-------------------------------
@@ -164,8 +185,8 @@ Begin
 		Report "TM=" & integer'image(TM) & " TT=" & integer'image(TT); 
 		
 		-- Enable 1 clock
-
-
+		cntUp
+		
 		
 		-- Enable 1 clock for 4 times
 		TT <= 3; wait for 1 ns;
@@ -177,19 +198,19 @@ Begin
 		End loop;
 		wait for 10*tClk;
 		
-		-------------------------------------------
+		---------------------------------------
 		-- TM=2 : Generate enable more than 1 cycle
-		-------------------------------------------	
+		---------------------------------------	
 		TM <= 2; TT <= 0; wait for 1 ns;
 		Report "TM=" & integer'image(TM) & " TT=" & integer'image(TT); 
 		
-		-------------------------------
+		---------------------------
 		-- Generate multiple cycles by simple method
 
 
 		wait for 10*tClk;
 		
-		-------------------------------
+		---------------------------
 		-- Generate multiple cycles by simple method
 		TT <= 1; wait for 1 ns;
 		Report "TM=" & integer'image(TM) & " TT=" & integer'image(TT); 
@@ -198,9 +219,9 @@ Begin
 		
 		wait for 10*tClk;
 
-		-------------------------------------------
+		---------------------------------------
 		-- TM=3 : Generate signal with output condition
-		-------------------------------------------	
+		---------------------------------------	
 		TM <= 3; TT <= 0; wait for 1 ns;		
 		Report "TM=" & integer'image(TM) & " TT=" & integer'image(TT); 
 		

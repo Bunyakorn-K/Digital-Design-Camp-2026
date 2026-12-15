@@ -48,6 +48,7 @@ use IEEE.STD_LOGIC_1164.all;
 use IEEE.STD_LOGIC_ARITH.all;
 use IEEE.STD_LOGIC_UNSIGNED.all;
 USE STD.TEXTIO.ALL;
+use work.PkgTxSerial.all;
 
 Entity TbTxSerial Is
 End Entity TbTxSerial;
@@ -89,7 +90,7 @@ Architecture HTWTestBench Of TbTxSerial Is
 	signal	TxFfRdData	: std_logic_vector( 7 downto 0 );
 	signal	TxFfRdEn	: std_logic;
 	signal	SerDataOut	: std_logic;
-	
+		
 Begin
 
 ----------------------------------------------------------------------------------
@@ -129,6 +130,20 @@ Begin
 
 	u_Test : Process
 	variable	vCnt	: std_logic_vector( 7 downto 0 );
+	
+	type tDataArray is  array (0 to 3) of std_logic_vector(9 downto 0);
+	constant cTestData : tDataArray := 
+	(
+		"1101001010",  -- Stop('1') & x"A5"("10100101") & Start('0')
+		"1000000000",  -- Stop('1') & x"00"("00000000") & Start('0')
+		"1111111110",  -- Stop('1') & x"FF"("11111111") & Start('0')
+		"1001101010"   -- Stop('1') & x"35"("00110101") & Start('0')
+	);
+	variable	iExpData : std_logic_vector(9 downto 0);
+	
+	alias rTxFfRdEn is << signal u_TxSerial.rTxFfRdEn : std_logic_vector(1 downto 0) >>;
+	alias rState    is << signal u_TxSerial.rState : SerStateType >>;
+		
 	Begin
 		-------------------------------------------
 		-- TM=0 : Reset
@@ -136,17 +151,119 @@ Begin
 		TM <= 0; wait for 1 ns;
 		Report "TM=" & integer'image(TM); 
 		TxFfEmpty	<= '1';
-		TxFfRdData	<= x"00";
+		TxFfRdData	<= x"35";
 		wait for 30*tClk;
 
 		-------------------------------------------
 		-- TM=1 : Check counter value
 		-------------------------------------------	
+		-- Note Should Design Logic that Automatic Check Bit
 		TM <= 1; wait for 1 ns;
 		Report "TM=" & integer'image(TM); 
+		TxFfEmpty <= '0';
+		-- TxFfRdData	<= x"35";
+		-- wait until rising_edge(Clk) and TxFfRdEn='1';
+		-- wait until rising_edge(Clk);
+		-- TxFfRdData	<= x"A5";
+		-- wait until rising_edge(Clk) and TxFfRdEn='1';
+		-- wait until rising_edge(Clk);
+		-- TxFfRdData	<= x"00";
+		-- wait until rising_edge(Clk) and TxFfRdEn='1';
+		-- wait until rising_edge(Clk);	
+		-- TxFfRdData	<= x"FF";
+		-- wait until rising_edge(Clk) and TxFfRdEn='1';
+		-- wait until rising_edge(Clk);		
+		-- wait for 5000*tClk;
+		
+		for i in 0 to 3	loop
+			iExpData := cTestData(i);
+			TxFfRdData <= iExpData(8 downto 1);
+			wait until rising_edge(Clk) and TxFfRdEn = '1';
 
+			if ( i = 3 ) then
+				wait until rising_edge(Clk);
+				TxFfEmpty <= '1';
+			end if;
+			
+			if ( SerDataOut /= '0' ) then
+				wait until SerDataOut = '0';
+			end if;
+			wait for 217*tClk;
+						
+			-- Logic Automate Check Bit
+			for b in 0 to 9 loop
+				wait for 1 ns;				
+				Assert( SerDataOut = iExpData(b))
+					Report "ERROR [TM=1] Byte=" & integer'image(i) & " Bit=" & integer'image(b)
+					Severity Failure;
+				
+				if ( b < 9 ) then
+					wait for 434*tClk;
+				end if;
+			end loop;
+		end loop;
+		
 		wait for 5000*tClk;
 		
+		-------------------------------------------
+		-- TM=2 : ส่งทีละตัว ปล่อย TxFfEmpty = '0' สั้นๆ 3 clock
+		-------------------------------------------	
+		TM <= 2; wait for 1 ns;
+		Report "TM=" & integer'image(TM); 
+		
+		for i in 0 to 3 loop
+			iExpData := cTestData(i);
+			
+			wait until rising_edge(Clk);
+			TxFfEmpty  <= '0';
+			TxFfRdData <= iExpData( 8 downto 1 );
+			
+			wait until rising_edge(Clk);
+			wait until rising_edge(Clk);
+			wait until rising_edge(Clk);
+			
+			TxFfEmpty  <= '1';	
+			
+			if ( SerDataOut /= '0' ) then
+				wait until SerDataOut = '0';
+			end if;
+			wait for 217*tClk;
+		
+			-- Logic Automate Check Bit
+			for b in 0 to 9 loop
+				wait for 1 ns;
+				Assert ( SerDataOut = iExpData(b) )
+					Report "ERROR [TM=2] Byte=" & integer'image(i) & " Bit=" & integer'image(b)
+					Severity Failure;
+				
+				if ( b < 9 ) then
+					wait for 434*tClk;
+				end if;
+			end loop;
+			
+			wait for 5000*tClk;
+		end loop;	   	
+
+		-------------------------------------------
+		-- TM=3 : ทดสอบเมื่อ stWtData เมื่อ rTxFfRdEn[1]='1' rState ต้องเป็น stWtEnd
+		-------------------------------------------	
+		TM <= 3; wait for 1 ns;
+		Report "TM=" & integer'image(TM); 
+		
+		TxFfEmpty  <= '0';
+		TxFfRdData <= x"55";
+		
+		-- เมื่อ rTxFfRdEn[1] เช็คว่า Clk Cycle ถัดไป rState เป็น stWtEnd ไหม
+		wait until rising_edge(Clk) and rTxFfRdEn(1) = '1';
+		TxFfEmpty <= '1';
+		
+		wait for 1 ns;
+		
+		Assert ( rState = stWtEnd )
+			Report "ERROR [TM=3] State is not stWtEnd!"
+			Severity Failure;
+		
+		wait for 5000*tClk;
 		
 		--------------------------------------------------------
 		TM <= 255; wait for 1 ns;
