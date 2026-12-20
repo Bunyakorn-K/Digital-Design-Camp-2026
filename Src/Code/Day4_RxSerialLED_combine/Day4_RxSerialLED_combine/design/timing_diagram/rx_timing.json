@@ -1,0 +1,12 @@
+{signal: [
+  {name: 'Clk',            wave: 'p.................'},
+  {name: 'SerDataIn',      wave: '1.0..1..0..1..0..1'},
+  {name: 'rSerDataIn',     wave: '1..0..1..0..1..0.1'},
+  {name: 'rState',         wave: '2..3.4..4..4..5..2', data: ['stIdle','stStart','stData','stData','stData','stStop','stIdle']},
+  {name: 'rBaudCnt[9:0]',  wave: 'x..4.5..5..5..5..x', data: ['434..1','868..1','868..1','868..1','868..1']},
+  {name: 'rBaudEnd',       wave: '0...10..10.10.10.0'},
+  {name: 'rDataCnt[2:0]',  wave: '3...33..33.33.33.3', data: ['0','0','1','...','7','0']},
+  {name: 'rRxFfWrData',    wave: 'x...x4..4..4..4..4', data: ['d0..','d1..','...','35h']},
+  {name: 'RxFfFull',       wave: '1.............0...'},
+  {name: 'RxFfWrEn',       wave: '0................1'}
+]}

@@ -1,0 +1,15 @@
+@startuml
+hide empty description
+
+[*] --> stIdle
+
+stIdle --> stStart : rSerDataIn = '0'\n[Load cBaudHalf = 434]
+stStart --> stData : rBaudEnd = '1' && rSerDataIn = '0'\n[Load cBaudFull = 868]
+stStart --> stIdle : rBaudEnd = '1' && rSerDataIn = '1'\n(Noise / False Start)
+
+stData --> stData : rBaudEnd = '1' && rDataCnt < 7\n[Shift rSerDataIn, rDataCnt + 1]
+stData --> stStop : rBaudEnd = '1' && rDataCnt = 7\n[Shift last bit]
+
+stStop --> stIdle : rBaudEnd = '1'\n[if rSerDataIn='1' & RxFfFull='0' => RxFfWrEn='1']
+
+@enduml

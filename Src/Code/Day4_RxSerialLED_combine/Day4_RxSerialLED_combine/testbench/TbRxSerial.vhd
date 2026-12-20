@@ -89,6 +89,12 @@ Architecture HTWTestBench Of TbRxSerial Is
 	signal	RxFfFull	: std_logic;
 	signal	RxFfWrData	: std_logic_vector( 7 downto 0 );
 	signal	RxFfWrEn	: std_logic;
+
+	-- Monitor signals for self-checking
+	signal	rClrMon		: std_logic := '0';
+	signal	rWrSeen		: std_logic := '0';
+	signal	rWrCnt		: integer	:= 0;
+	signal	rLastWrData	: std_logic_vector( 7 downto 0 ) := (others => '0');
 	
 Begin
 
@@ -122,13 +128,92 @@ Begin
 		RxFfWrData	=> RxFfWrData	,
 		RxFfWrEn	=> RxFfWrEn	
 	);
+
+	-- Monitor process to capture 1-clock RxFfWrEn pulse
+	u_Monitor : Process (Clk)
+	Begin
+		if ( rising_edge(Clk) ) then
+			if ( RstB = '0' or rClrMon = '1' ) then
+				rWrSeen		<= '0';
+				rWrCnt		<= 0;
+				rLastWrData	<= (others => '0');
+			elsif ( RxFfWrEn = '1' ) then
+				rWrSeen		<= '1';
+				rWrCnt		<= rWrCnt + 1;
+				rLastWrData	<= RxFfWrData;
+			end if;
+		end if;
+	End Process u_Monitor;
 	
 -------------------------------------------------------------------------
 -- Testbench
 -------------------------------------------------------------------------
 
 	u_Test : Process
-	variable	iSerData	: std_logic_vector( 9 downto 0 );
+		variable	iSerData	: std_logic_vector( 9 downto 0 );
+
+		procedure ClearMonitor is
+		begin
+			rClrMon <= '1';
+			wait until rising_edge(Clk);
+			rClrMon <= '0';
+			wait until rising_edge(Clk);
+		end procedure;
+
+		-- Procedure ช่วยส่ง 1 เฟรม UART
+		procedure SendByte (
+			constant dataByte  : in std_logic_vector( 7 downto 0 );
+			constant stopBit   : in std_logic;
+			constant bitPeriod : in time
+		) is
+		begin
+			wait until rising_edge( Clk );
+			iSerData := stopBit & dataByte & '0';
+			for i in 0 to 9 loop
+				SerDataIn <= iSerData(0);
+				wait for bitPeriod;
+				wait until rising_edge( Clk );
+				iSerData := '1' & iSerData( 9 downto 1 );
+			end loop;
+			SerDataIn <= '1';
+		end procedure;
+
+		procedure SendAndCheck (
+			constant tmId      : in integer;
+			constant byteIdx   : in integer;
+			constant dataByte  : in std_logic_vector( 7 downto 0 );
+			constant stopBit   : in std_logic;
+			constant bitPeriod : in time;
+			constant expWrEn   : in std_logic
+		) is
+		begin
+			ClearMonitor;
+			SendByte( dataByte, stopBit, bitPeriod );
+			wait for 50*tClk;
+
+			if ( expWrEn = '1' ) then
+				Assert ( rWrSeen = '1' )
+					Report "ERROR [TM=" & integer'image(tmId) & "] Byte=" & integer'image(byteIdx) &
+					       " : RxFfWrEn did not pulse!"
+					Severity Failure;
+
+				Assert ( rWrCnt = 1 )
+					Report "ERROR [TM=" & integer'image(tmId) & "] Byte=" & integer'image(byteIdx) &
+					       " : Expected 1 WrEn pulse, got " & integer'image(rWrCnt)
+					Severity Failure;
+
+				Assert ( rLastWrData = dataByte )
+					Report "ERROR [TM=" & integer'image(tmId) & "] Byte=" & integer'image(byteIdx) &
+					       " : Data mismatch!"
+					Severity Failure;
+			else
+				Assert ( rWrSeen = '0' )
+					Report "ERROR [TM=" & integer'image(tmId) & "] Byte=" & integer'image(byteIdx) &
+					       " : RxFfWrEn should stay '0' but pulsed!"
+					Severity Failure;
+			end if;
+		end procedure;
+
 	Begin
 		-------------------------------------------
 		-- TM=0 : Reset
@@ -140,26 +225,45 @@ Begin
 		wait for 30*tClk;
 
 		-------------------------------------------
-		-- TM=1 : Check counter value
+		-- TM=1 : Check counter value (0xA5 @ 868*tClk)
 		-------------------------------------------	
 		TM <= 1; wait for 1 ns;
 		Report "TM=" & integer'image(TM); 
 
-		wait until rising_edge(Clk);
-		iSerData 	:= '1'&x"A5"&'0';
-		For i in 0 to 9 loop
-			SerDataIn	<= iSerData(0);
-			wait for 868*tClk;
-			wait until rising_edge(Clk);
-			iSerData	:= '1' & iSerData(9 downto 1);
-		End loop;
-		wait for 10*tClk;
+		SendAndCheck( 1, 0, x"A5", '1', 868*tClk, '1' );
 		
+		-------------------------------------------
+		-- TM=2 : Normal Receive (0xA5, 0xFF, 0x00) @ 868*tClk
+		-------------------------------------------		
+		TM <= 2; wait for 1 ns;
+		Report "TM=" & integer'image(TM);
 		
+		SendAndCheck( 2, 0, x"A5", '1', 868*tClk, '1' );
+		SendAndCheck( 2, 1, x"FF", '1', 868*tClk, '1' );
+		SendAndCheck( 2, 2, x"00", '1', 868*tClk, '1' );
+		
+		-------------------------------------------
+		-- TM=3 : Stop Bit = '0' (Framing Error) -> RxFfWrEn Must Stay '0'
+		-------------------------------------------		
+		TM <= 3; wait for 1 ns;
+		Report "TM=" & integer'image(TM);		
+		
+		SendAndCheck( 3, 0, x"5A", '0', 868*tClk, '0' );
+		
+		-------------------------------------------
+		-- TM=4 : RxFfFull = '1' -> RxFfWrEn Must Stay '0'
+		-------------------------------------------		
+		TM <= 4; wait for 1 ns;
+		Report "TM=" & integer'image(TM);
+		
+		RxFfFull <= '1';
+		SendAndCheck( 4, 0, x"35", '1', 868*tClk, '0' );
+		RxFfFull <= '0';
+
 		--------------------------------------------------------
 		TM <= 255; wait for 1 ns;
 		wait for 20*tClk;
-		Report "##### End Simulation #####" Severity Failure;		
+		Report "##### ALL TESTS PASSED - End Simulation #####" Severity Failure;		
 		wait;
 		
 	End Process u_Test;
