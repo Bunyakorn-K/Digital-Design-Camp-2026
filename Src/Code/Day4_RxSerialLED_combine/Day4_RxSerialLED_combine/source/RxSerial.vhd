@@ -61,7 +61,6 @@ Begin
 	End Process u_rSerDataIn;
 	
 	-- 2. FSM Control Receiving Phase
-	-- 2. FSM Control Receiving Phase
 	u_rState : Process( Clk ) Is
 	Begin
 		if ( rising_edge( Clk ) ) then

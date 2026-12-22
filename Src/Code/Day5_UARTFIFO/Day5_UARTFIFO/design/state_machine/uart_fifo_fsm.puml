@@ -1,0 +1,24 @@
+@startuml Day5_UART_FIFO_Control_FSM
+title Day 5: Control Block FSM (u_rButtonCnt & u_rTxFfEmpty)
+
+[*] --> WAIT_DATA : Reset (rSysRstB = '0')
+
+state "WAIT_DATA\n(rTxFfEmpty = '1')" as WAIT_DATA {
+  WAIT_DATA : - บังคับ TxFfEmpty ของ TxSerial = '1'
+  WAIT_DATA : - TxSerial ยังไม่อ่านข้อมูลจาก FIFO
+  WAIT_DATA : - RxSerial รับไฟล์เข้า FIFO ได้ต่อเนื่อง
+}
+
+state "SENDING\n(rTxFfEmpty = '0')" as SENDING {
+  SENDING : - ปลดล็อกให้ TxSerial อ่านข้อมูลจาก FIFO
+  SENDING : - ส่งข้อมูลออกทาง TxSerData ทีละไบต์
+  SENDING : - ค้างสถานะไว้แม้ปล่อยปุ่ม Key1 แล้ว
+}
+
+WAIT_DATA --> SENDING : rButtonCnt(22) = '1'\nAND TxFfEmpty = '0'\n(กดปุ่มครบ Debounce & มีข้อมูล)
+SENDING --> WAIT_DATA : TxFfEmpty = '1'\n(อ่านข้อมูลจนหมด FIFO)
+
+WAIT_DATA --> WAIT_DATA : อื่นๆ
+SENDING --> SENDING : TxFfEmpty = '0'
+
+@enduml

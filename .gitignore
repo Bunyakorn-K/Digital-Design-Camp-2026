@@ -1,27 +1,54 @@
-# Vivado generated directories
+# Vivado generated project directories (สร้างใหม่ได้เมื่อเปิด .xpr และสั่ง Run)
+*.runs/
+*.sim/
 *.cache/
 *.hw/
 *.ip_user_files/
-*.runs/
-*.sim/
 *.gen/
-*.srcs/sources_1/bd/*/ip/
+*.ioplanning/
+*.hbs/
 .Xil/
+NA/
 
-# Vivado log, journal, and temporary files
-*.jou
+# Vivado extra logs / reports / artifacts
 *.log
+*.jou
 *.str
-*.tmp
-*.dmp
-vivado*.backup.jou
-vivado*.backup.log
+*.vds
+*.vdb
+*.rpx
+*.wdf
+*.rst
+webtalk*
+usage_statistics_webtalk.*
+*.backup.*
+vivado_pid*.zip
+*.dcp
+*.rpt
+*.mmi
+*.xsa
+*.hdf
+dfx_runtime.txt
+.jobs/
 
-# Build outputs (remove if you want to track generated bitstreams)
-*.bit
-*.bin
-*.ltx
+# Simulation outputs (Vivado XSim / Icarus Verilog / GTKWave / ModelSim)
+xsim.dir/
+*.wdb
+*.vcd
+*.pb
+*.vvp
+*.wlf
+transcript
+work/
 
-# OS files
-.DS_Store
-Thumbs.db
+# IDE / Editor & extra OS files
+.vscode/
+.idea/
+*.swp
+*~
+desktop.ini
+
+# Python (ถ้ามีสคริปต์เสริม)
+__pycache__/
+*.pyc
+.venv/

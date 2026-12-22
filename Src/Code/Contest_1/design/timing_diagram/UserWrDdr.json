@@ -1,0 +1,36 @@
+{
+  "head": {
+    "text": "UserWrDdr Timing Diagram (1 Burst = 32 x 32-bit = 128B)",
+    "tick": 0
+  },
+  "signal": [
+    { "name": "Clk",                  "wave": "p..................." },
+    { "name": "RstB",                 "wave": "0.1................." },
+    { "name": "MemInitDone",          "wave": "0...1..............." },
+    {},
+    ["TestPatt I/F",
+      { "name": "T2UWrEn",            "wave": "0....1..0..1..|...1." },
+      { "name": "T2UWrData[31:0]",    "wave": "x....===x..===|===.=", "data": ["D0", "D1", "D2", "D3", "D4", "D5", "D29", "D30", "D31", "D32"] },
+      { "name": "T2UWrCnt[15:0]",     "wave": "x...=..=.=.=..|...=.", "data": ["0", "224", "0", "223", "224", "223"] }
+    ],
+    {},
+    ["Internal",
+      { "name": "rWrState",           "wave": "=...=...............", "data": ["stWaitInit", "stIdle"] },
+      { "name": "rWordCnt[4:0]",      "wave": "x...===....===|===.=", "data": ["0", "1", "2", "3", "4", "5", "29", "30", "31", "0"] },
+      { "name": "rWrAddr[21:0]",      "wave": "x...=.........|...=.", "data": ["0x000000", "0x000001"] }
+    ],
+    {},
+    ["Write Data FIFO",
+      { "name": "U2DDataFfWrCnt[15:0]","wave": "x...=..=.=.=..|...=.", "data": ["0", "224", "224", "223", "224", "223"] },
+      { "name": "U2DDataFfWrEn",      "wave": "0....1..0..1..|...1." },
+      { "name": "U2DDataFfWrData[31:0]","wave": "x....===x..===|===.=", "data": ["D0", "D1", "D2", "D3", "D4", "D5", "D29", "D30", "D31", "D32"] }
+    ],
+    {},
+    ["Write Cmd FIFO",
+      { "name": "U2DCmdFfWrCnt[7:0]", "wave": "x...=.........|...=.", "data": ["0", "1"] },
+      { "name": "U2DCmdFfWrEn",       "wave": "0.............|.010." },
+      { "name": "U2DCmdFfWrData[21:0]","wave": "x.............|..=..", "data": ["0x000000"] }
+    ]
+  ],
+  "config": { "hscale": 1.2 }
+}

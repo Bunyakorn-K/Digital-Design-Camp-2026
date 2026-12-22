@@ -1,0 +1,20 @@
+@startuml
+hide empty description
+
+state UserWrDdr {
+  [*] --> wr_stWaitInit
+
+  wr_stWaitInit --> wr_stIdle : MemInitDone = '1'
+  wr_stIdle --> wr_stIdle : T2UWrEn = '1' & DataFf not full\n[Write U2DDataFf, rWordCnt + 1]
+  wr_stIdle --> wr_stIdle : rWordCnt = 31 & CmdFf not full\n[U2DCmdFfWrEn = '1', Addr + 1, rWordCnt = 0]
+}
+
+state UserRdDdr {
+  [*] --> rd_stWaitInit
+
+  rd_stWaitInit --> rd_stIdle : MemInitDone = '1'
+  rd_stIdle --> rd_stIdle : D2UCmdFf not full\n[D2UCmdFfWrEn = '1', Addr + 1]
+  rd_stIdle --> rd_stIdle : D2UDataFfEmpty = '0' & URd2HFf not full\n[D2UDataFfRdEn = '1' => delay 1 clk => URd2HFfWrEn = '1']
+}
+
+@enduml

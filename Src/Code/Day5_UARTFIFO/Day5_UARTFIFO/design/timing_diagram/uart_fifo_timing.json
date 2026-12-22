@@ -1,0 +1,33 @@
+{
+  "signal": [
+    { "name": "UserClk (100MHz)", "wave": "p.....|.......|......." },
+    {},
+    [
+      "Rx -> FIFO",
+      { "name": "RxFfWrEn",       "wave": "01010.|.......|......." },
+      { "name": "RxFfWrData",     "wave": "x=x=x.|.......|.......", "data": ["D0", "D1"] },
+      { "name": "data_count",     "wave": "=.=.=.|.......|.=.=.=.", "data": ["0", "1", "2", "1", "0"] },
+      { "name": "FIFO empty",     "wave": "1.0...|.......|...1..." }
+    ],
+    {},
+    [
+      "Debounce & Ctrl",
+      { "name": "Button (Key1)",  "wave": "1.....|.0....1|......." },
+      { "name": "rButtonCnt(22)", "wave": "0.....|...1..0|......." },
+      { "name": "rTxFfEmpty",     "wave": "1.....|....0..|....1.." }
+    ],
+    {},
+    [
+      "FIFO -> Tx",
+      { "name": "TxFfRdEn",       "wave": "0.....|.......|1010..." },
+      { "name": "TxFfRdData",     "wave": "x.....|.......|x=x=x..", "data": ["D0", "D1"] }
+    ]
+  ],
+  "head": {
+    "text": "Day 5: UART FIFO Timing (Rx Write -> Button Debounce -> Tx Read w/ 1-clk Latency)",
+    "tick": 0
+  },
+  "foot": {
+    "text": "Gap 1: Waiting for Key1 (~41.9 ms debounce @ 100 MHz) | Gap 2: Tx starts reading D0..D1 until empty='1'"
+  }
+}

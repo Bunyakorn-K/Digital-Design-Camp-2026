@@ -1,0 +1,37 @@
+{
+  "head": {
+    "text": "UserRdDdr Timing Template (Std FIFO Dout Latency = 1 clk)",
+    "tick": 0
+  },
+  "signal": [
+    { "name": "Clk",             "wave": "p....................." },
+    { "name": "RstB",            "wave": "0.1..................." },
+    { "name": "MemInitDone",     "wave": "0...1................." },
+    { "name": "DipSwitch[1:0]",  "wave": "=.....................", "data": ["00"] },
+    { "name": "HDMIEnable",      "wave": "0....1................" },
+    {},
+    ["Internal",
+      { "name": "rRdState",        "wave": "=....=................", "data": ["stWaitInit", "stIdle"] },
+      { "name": "rRdAddr[21:0]",   "wave": "x....==.=.............", "data": ["0x000000", "0x000001", "0x000002"] }
+    ],
+    {},
+    ["CmdFf",
+      { "name": "D2UCmdFfWrCnt",   "wave": "x....=.=.=............", "data": ["0", "1", "2"] },
+      { "name": "D2UCmdFfWrEn",    "wave": "0....1010............." },
+      { "name": "D2UCmdFfWrData",  "wave": "x....=x=x.............", "data": ["0x000000", "0x000001"] }
+    ],
+    {},
+    ["DataFf",
+      { "name": "D2UDataFfEmpty",  "wave": "1.........0..........." },
+      { "name": "D2UDataFfRdEn",   "wave": "0.........1...0..1.0.." },
+      { "name": "D2UDataFfRdData", "wave": "x..........====x..==x.", "data": ["D0", "D1", "D2", "D3", "D4", "D5"] }
+    ],
+    {},
+    ["HDMI Ff",
+      { "name": "URd2HFfWrCnt",    "wave": "x.........=...=..=....", "data": ["476", "480", "479"] },
+      { "name": "URd2HFfWrEn",     "wave": "0..........1...0..1.0." },
+      { "name": "URd2HFfWrData",   "wave": "x..........====x..==x.", "data": ["D0", "D1", "D2", "D3", "D4", "D5"] }
+    ]
+  ],
+  "config": { "hscale": 2 }
+}
